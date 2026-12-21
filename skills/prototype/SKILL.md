@@ -40,7 +40,8 @@ answer before creating any files.
 ## 3b. Looks: a few genuinely different versions
 
 - Make 3 versions (never more than 5) that differ in layout and what they emphasize, not just colors.
-- If possible, put them inside the existing page or report, with the real data, so they're judged in context. Add
+- Versions shown inside the existing page or report, with the real data, are easier to judge. If that fits better
+  than the agreed folder, say so in step 2 and let the user choose. Add
   an easy way to switch between them (a URL setting such as `?variant=B`, a small switcher bar, or one output file
   per version).
 - Use the project's existing styling and components.
