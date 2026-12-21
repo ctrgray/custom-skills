@@ -14,10 +14,13 @@ here in my own words. Go to his repo for the originals and the full set.
 ```
 skills/
   <name>/
-    SKILL.md        the whole skill: a short header, then plain instructions
+    SKILL.md        the whole skill: a short header, then plain instructions (Claude Code and Codex)
+    agents/
+      openai.yaml   optional, Codex only: display name, one-line summary, whether Codex may start it itself
 ```
 
-Each skill is one folder with one file, so it's easy to read, diff and copy.
+Each skill is one small folder, so it's easy to read, diff and copy. Claude Code and Codex both read the same
+`SKILL.md`; Claude Code ignores `agents/openai.yaml`.
 
 ## Rules for every skill here
 
@@ -41,7 +44,9 @@ cp -r ~/Projects/pocock-replica/skills/<name> .claude/skills/     # Claude Code
 cp -r ~/Projects/pocock-replica/skills/<name> .agents/skills/     # Codex
 ```
 
-Commit those folders with the repo so the skill travels with it. To have a skill in every project on this computer,
+Commit those folders with the repo so the skill travels with it. In Claude Code, type `/<name>`; in Codex, pick it
+from `/skills` or mention it as `$<name>`. Either agent can also start it on its own when your request matches the
+description. To have a skill in every project on this computer,
 copy it to `~/.claude/skills/` and `~/.agents/skills/` instead.
 
 ## Add a skill
@@ -61,4 +66,6 @@ Inspired by `<his skill name>` in Matt Pocock's skills (https://github.com/mattp
 ```
 
 The `description` is what the agent sees when deciding whether to use the skill, so make the "Use when" part
-specific. Add `disable-model-invocation: true` to the header if it should run only when you type `/<name>`.
+specific. Add `disable-model-invocation: true` to the header if it should run only when you type `/<name>`. For
+Codex, copy `skills/grill-me/agents/openai.yaml` and edit it; its `allow_implicit_invocation` setting is the Codex
+equivalent.
