@@ -26,6 +26,8 @@ These keep the skills safe to drop into any repo:
 - **No network.** A skill never tells the agent to download or install anything, or to visit a link.
 - **No settings changes.** A skill never changes agent permissions, hooks or config, and never reads credentials.
 - **Short enough to read in a minute.** If it needs more, it's probably two skills.
+- **Credited.** The last line names the Matt Pocock skill that inspired it (see the template below). That
+  credit line is the only link a skill may contain, and it's for people, not an instruction to the agent.
 - **Self-contained.** A skill doesn't depend on another one. If two need to work together, say so in both, and
   copy both.
 
@@ -53,6 +55,9 @@ description: What it does in one sentence. Use when <the situation or phrase tha
 ---
 
 Step-by-step instructions for the agent, in plain words.
+
+---
+Inspired by `<his skill name>` in Matt Pocock's skills (https://github.com/mattpocock/skills), rewritten and simplified.
 ```
 
 The `description` is what the agent sees when deciding whether to use the skill, so make the "Use when" part
