@@ -9,7 +9,8 @@ Some skills here are simplified rewrites, in my own words, of ideas from other p
 ends with a line naming what inspired it. Sources so far:
 
 - Matt Pocock's [skills](https://github.com/mattpocock/skills) library: the workflows for grilling a plan,
-  keeping a glossary and recording decisions (`grill-me`). Go to his repo for the originals and the full set.
+  keeping a glossary and recording decisions (`grill-me`), and throwaway prototypes that answer one
+  question (`prototype`). Go to his repo for the originals and the full set.
 
 ## Layout
 

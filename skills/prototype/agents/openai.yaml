@@ -1,0 +1,8 @@
+# Codex only: how this skill appears in Codex's skill list. Claude Code ignores this file.
+interface:
+  display_name: "Prototype"
+  short_description: "Throwaway prototype that answers one logic or design question"
+  default_prompt: "Use $prototype to try out this idea before we build it for real."
+policy:
+  # true: Codex may start it on its own when you ask for a prototype. false: only when you pick it by name.
+  allow_implicit_invocation: true
