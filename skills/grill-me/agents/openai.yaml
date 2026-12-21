@@ -2,6 +2,7 @@
 interface:
   display_name: "Grill Me"
   short_description: "Stress-test a plan in question rounds; record terms and decisions"
+  default_prompt: "Use $grill-me to stress-test my plan before we build it."
 policy:
   # true: Codex may start it on its own when you say "grill me". false: only when you pick it by name.
   allow_implicit_invocation: true
