@@ -16,7 +16,17 @@ leave the order in a sensible state?" If the request is unclear, ask. Then decid
 - **Logic:** how something behaves as events happen (rules, states, calculations, data shape).
 - **Looks:** what a page, report or figure should look like.
 
-## 2a. Logic: something you can click or step through
+## 2. Agree where it goes
+
+Recommend a folder for the prototype, then ask the user to confirm it or name a different one. Wait for their
+answer before creating any files.
+
+- First look for a folder named `scratch/`: in the current folder, then in each parent folder up to the top of the
+  repo (or the folder you started in, if there's no repo). Recommend the nearest one you find.
+- If there's no `scratch/`, recommend a new folder named `prototype-<topic>/` next to the code the prototype is for.
+- Show the full path you're recommending, so the user can see exactly where files will land.
+
+## 3a. Logic: something you can click or step through
 
 - Put the logic in one small, pure piece: functions that take the current state and an action and return the new
   state, with no screen or file code inside. This part can later move into the real code.
@@ -27,7 +37,7 @@ leave the order in a sensible state?" If the request is unclear, ask. Then decid
 - Include a few ready-made scenarios that reset and replay: the normal case, an awkward edge case, and one that
   should be impossible. Also allow free play, one action at a time in any order.
 
-## 2b. Looks: a few genuinely different versions
+## 3b. Looks: a few genuinely different versions
 
 - Make 3 versions (never more than 5) that differ in layout and what they emphasize, not just colors.
 - If possible, put them inside the existing page or report, with the real data, so they're judged in context. Add
@@ -37,7 +47,7 @@ leave the order in a sensible state?" If the request is unclear, ask. Then decid
 
 ## Rules for both
 
-- **Obviously throwaway.** Put it next to the code it's for, with `prototype` in the file or folder name.
+- **Obviously throwaway.** Put it in the folder the user agreed to, with `prototype` in the file or folder name.
 - **One command to run.** Tell the user exactly how to open or run it.
 - **Nothing permanent.** Keep data in memory. If the question really needs storage, use a scratch file clearly
   named as a prototype, never a real database.
