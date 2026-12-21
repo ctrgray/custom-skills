@@ -1,13 +1,15 @@
-# pocock-replica
+# custom-skills
 
 Small agent skills I write myself, each in its own folder, so I can read every line and copy just the ones I want
 into a repo (including work repos) for Claude Code or Codex to use.
 
 ## Credit
 
-The ideas come from Matt Pocock's [skills](https://github.com/mattpocock/skills) library. I liked the workflows
-(grilling a plan, keeping a glossary, handing off between sessions and so on) and rewrote simplified versions
-here in my own words. Go to his repo for the originals and the full set.
+Some skills here are simplified rewrites, in my own words, of ideas from other people's work. Each of those skills
+ends with a line naming what inspired it. Sources so far:
+
+- Matt Pocock's [skills](https://github.com/mattpocock/skills) library: the workflows for grilling a plan,
+  keeping a glossary and recording decisions (`grill-me`). Go to his repo for the originals and the full set.
 
 ## Layout
 
@@ -29,8 +31,9 @@ These keep the skills safe to drop into any repo:
 - **No network.** A skill never tells the agent to download or install anything, or to visit a link.
 - **No settings changes.** A skill never changes agent permissions, hooks or config, and never reads credentials.
 - **Short enough to read in a minute.** If it needs more, it's probably two skills.
-- **Credited.** The last line names the Matt Pocock skill that inspired it (see the template below). That
-  credit line is the only link a skill may contain, and it's for people, not an instruction to the agent.
+- **Credited.** If someone else's work inspired it, the last line names that work (see the template below), and
+  the source is listed under "Credit" above. That credit line is the only link a skill may contain, and it's for
+  people, not an instruction to the agent.
 - **Self-contained.** A skill doesn't depend on another one. If two need to work together, say so in both, and
   copy both.
 
@@ -40,8 +43,8 @@ From the repo you want it in:
 
 ```sh
 mkdir -p .claude/skills .agents/skills
-cp -r ~/Projects/pocock-replica/skills/<name> .claude/skills/     # Claude Code
-cp -r ~/Projects/pocock-replica/skills/<name> .agents/skills/     # Codex
+cp -r ~/Projects/custom-skills/skills/<name> .claude/skills/     # Claude Code
+cp -r ~/Projects/custom-skills/skills/<name> .agents/skills/     # Codex
 ```
 
 Commit those folders with the repo so the skill travels with it. In Claude Code, type `/<name>`; in Codex, pick it
@@ -62,8 +65,10 @@ description: What it does in one sentence. Use when <the situation or phrase tha
 Step-by-step instructions for the agent, in plain words.
 
 ---
-Inspired by `<his skill name>` in Matt Pocock's skills (https://github.com/mattpocock/skills), rewritten and simplified.
+Inspired by `<their skill name>` in <author>'s <project> (<link>), rewritten and simplified.
 ```
+
+Leave out the last two lines for a skill that's entirely your own idea.
 
 The `description` is what the agent sees when deciding whether to use the skill, so make the "Use when" part
 specific. Add `disable-model-invocation: true` to the header if it should run only when you type `/<name>`. For
