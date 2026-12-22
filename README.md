@@ -52,8 +52,11 @@ cp -r ~/Projects/custom-skills/skills/<name> .agents/skills/     # Codex
 
 Commit those folders with the repo so the skill travels with it. In Claude Code, type `/<name>`; in Codex, pick it
 from `/skills` or mention it as `$<name>`. Either agent can also start it on its own when your request matches the
-description. To have a skill in every project on this computer,
-copy it to `~/.claude/skills/` and `~/.agents/skills/` instead.
+description. To have a skill in every project on this computer, copy it to `~/.claude/skills/` and
+`~/.agents/skills/` instead.
+
+Both agents follow the same steps and leave the same files, so one can pick up a plan or ticket the other wrote. The
+only difference seen so far is looks: Codex may ask its questions as a short list of choices.
 
 ## Add a skill
 

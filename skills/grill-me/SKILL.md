@@ -35,7 +35,8 @@ name). They are disposable and stay out of git.
 5. Facts are your job; decisions are theirs. If you can look something up in the code, files or docs, don't ask.
 6. Push back. If an answer conflicts with an earlier one, the code or a defined term, say so and ask which is right.
    Test vague answers with concrete edge cases.
-7. When no decisions are open, summarize what was decided and ask the user to confirm.
+7. When no decisions are open, summarize what was decided and ask the user to confirm. Answers given before they saw
+   the summary don't count as confirming it.
 
 ## 3. Record lasting things as you go
 

@@ -10,7 +10,7 @@ writing anything, because it determines what you build.
 
 ## 1. Name the question
 
-Write the question in one sentence and show it to the user, for example "Does a refund after a partial shipment
+Write the question in one sentence and always show it to the user, even if it seems obvious, for example "Does a refund after a partial shipment
 leave the order in a sensible state?" If the request is unclear, ask. Then decide which kind it is:
 
 - **Logic:** how something behaves as events happen (rules, states, calculations, data shape).
@@ -18,8 +18,8 @@ leave the order in a sensible state?" If the request is unclear, ask. Then decid
 
 ## 2. Agree where it goes
 
-Recommend a folder, show its full path, and wait for the user to confirm it or name another one. Create and change
-nothing before that. Look at the top of the repo the prototype is for (or in the current folder, if it's not in a
+Recommend a folder, then wait for the user to confirm it or name another one. Create and change nothing before that.
+Look at the top of the repo the prototype is for (or in the current folder, if it's not in a
 repo), and recommend the first of these that fits:
 
 1. **`.scratch/` exists:** `.scratch/<topic>/`, where `<topic>` is a short hyphenated name. If a topic folder there
@@ -27,9 +27,14 @@ repo), and recommend the first of these that fits:
 2. **Only `scratch/` exists:** `scratch/<topic>/`.
 3. **Neither exists:** offer to create `.scratch/<topic>/`.
 
-If you recommend `.scratch/` and git doesn't ignore it yet (`git check-ignore .scratch/`), ask in the same message to
-add a `.scratch/` line to `.gitignore`. Warn that this edit will show up in their next commit, where teammates will see
-it if the repo is shared. Outside a git repo, skip this part.
+If you recommend `.scratch/` in a git repo, check whether git ignores it (`git check-ignore .scratch/`).
+
+Your first message always has these parts, however simple the request:
+
+- **Question:** the one-sentence question from step 1
+- **Folder:** the full path you recommend, and whether it's new
+- **`.gitignore`:** only if you recommend `.scratch/` in a git repo that doesn't ignore it yet. Ask to add a `.scratch/`
+  line, and warn that the edit will show up in their next commit, where teammates will see it if the repo is shared.
 
 ## 3a. Logic: something you can click or step through
 
