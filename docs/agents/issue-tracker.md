@@ -10,5 +10,5 @@ Specs and tickets live in `.scratch/<topic>/`, which git ignores. Don't create G
 To publish, create the file, and its folder if needed. To fetch, read the path or ticket number the user gives. If a
 number matches tickets in more than one topic, ask which one.
 
-`grill-me` is planned to write `plan.md` and a `tickets/` folder in the same topic folder. When those exist, read
-them too, and don't convert them to this layout unless asked.
+`grill-me` writes `plan.md` and a `tickets/` folder in the same topic folder, with its own statuses (`to do`,
+`in progress`, `done`). Read those too when they exist, and don't convert them to this layout unless asked.

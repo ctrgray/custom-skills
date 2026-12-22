@@ -1,12 +1,12 @@
 ---
 name: grill-me
-description: Question the user hard about a plan or design until every decision is settled, then save a short plan in the repo's git-ignored .scratch/ folder. Records agreed terms in GLOSSARY.md and big decisions in docs/decisions/. Use when the user says "grill me" or asks you to stress-test a plan before building it.
+description: Question the user hard about a plan or design until every decision is settled, then save a short plan and a set of tickets in the repo's git-ignored .scratch/ folder. Records agreed terms in GLOSSARY.md and big decisions in docs/decisions/. Use when the user says "grill me" or asks you to stress-test a plan before building it.
 ---
 
 # Grill me
 
-Interview the user about their plan until the two of you agree on every decision in it, then write the plan down.
-Build nothing: this skill ends with a saved plan.
+Interview the user about their plan until the two of you agree on every decision in it, then write down the plan
+and the tickets to build it. Build nothing yourself.
 
 ## 1. Set up
 
@@ -23,7 +23,7 @@ name). They are disposable and stay out of git.
    - the `.scratch/` line you'll add to `.gitignore`, with a warning that this edit will show up in their next
      commit, where teammates will see it if the repo is shared. Outside a git repo, skip this part.
 4. If a topic folder already covers this plan, read it. Recommend updating it, offer a new topic instead, and wait for
-   the user's choice. Never overwrite a plan without a yes.
+   the user's choice. Never change an existing plan or ticket without a yes.
 
 ## 2. Ask
 
@@ -63,7 +63,42 @@ this chat:
 - **Testing:** how to tell it works
 - **Out of scope:** what you agreed not to do
 
-Give the user the full path, then stop. Start building only if they ask.
+Give the user the full path, then go on to the tickets.
+
+## 5. Split it into tickets
+
+1. Split the work into small tickets that each fit in one agent session. Each one, including the first, delivers
+   something the user can run or see, not just inner functions or one layer of a bigger change. If it all fits in one ticket, say so, suggest skipping
+   ticket files, and stop there if the user agrees.
+2. Show the breakdown in chat: number, title, what it delivers, and which tickets block it. Ask whether to merge,
+   split or reorder any. Save nothing until the user approves.
+3. Save each ticket as `.scratch/<topic>/tickets/NN-short-name.md`, numbered from 01 with blockers first:
+
+   ```markdown
+   # 02: Title
+
+   **Status:** to do
+   **Blocked by:** 01 (or "none")
+
+   **What it delivers:** what the user will be able to do or see, clear without this chat
+
+   **Done when:**
+   - [ ] something that can be checked
+   ```
+
+4. Add this to the end of `plan.md`, listing each ticket's number, title and blockers, but not its status:
+
+   ```markdown
+   ## Tickets
+
+   - 01: Title (blocked by: none)
+
+   To build one: pick a ticket in `tickets/` that is `to do` and whose blockers are all `done`. Set it to
+   `in progress`. Tick each item only after checking it, and set the ticket to `done` when all are ticked. Never
+   renumber tickets; a new one takes the next unused number.
+   ```
+
+5. Give the user the paths, then stop. Start building only if they ask.
 
 ---
-Inspired by `grill-with-docs` (with `grilling` and `domain-modeling`) and `to-spec` in Matt Pocock's skills (https://github.com/mattpocock/skills), rewritten and simplified.
+Inspired by `grill-with-docs` (with `grilling` and `domain-modeling`), `to-spec` and `to-tickets` in Matt Pocock's skills (https://github.com/mattpocock/skills), rewritten and simplified.

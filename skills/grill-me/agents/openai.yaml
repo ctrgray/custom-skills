@@ -1,8 +1,8 @@
 # Codex only: how this skill appears in Codex's skill list. Claude Code ignores this file.
 interface:
   display_name: "Grill Me"
-  short_description: "Stress-test a plan in question rounds, then save it"
-  default_prompt: "Use $grill-me to stress-test my plan and write it up before we build it."
+  short_description: "Stress-test a plan, then save it with tickets to build it"
+  default_prompt: "Use $grill-me to stress-test my plan and split it into tickets before we build it."
 policy:
   # true: Codex may start it on its own when you say "grill me". false: only when you pick it by name.
   allow_implicit_invocation: true
