@@ -1,0 +1,6 @@
+interface:
+  display_name: "Release Review"
+  short_description: "Review security, usability, and quality before sharing"
+  default_prompt: "Use $release-review to review this repository before I share it publicly."
+policy:
+  allow_implicit_invocation: true

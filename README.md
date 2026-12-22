@@ -3,6 +3,16 @@
 Small agent skills I write myself, each in its own folder, so I can read every line and copy just the ones I want
 into a repo (including work repos) for Claude Code or Codex to use.
 
+## Release review
+
+Use `$release-review` in Codex or `/release-review` in Claude Code before sharing a project. Append
+`security`, `usability` or `quality` for one area, or narrow the scope further with `quality changes` or
+`security history`. A publication request alone prompts an offer to review. The skill never publishes.
+
+Findings are advisory. The review uses available local tools and asks before running project code. A hosted
+agent may receive text it inspects. You can save redacted reports and approved tickets in the reviewed
+project's ignored `.scratch/release-review/` folder. Later reviews compare findings with prior reports.
+
 ## Credit
 
 Some skills here are simplified rewrites, in my own words, of ideas from other people's work. Each of those skills
@@ -11,6 +21,10 @@ ends with a line naming what inspired it. Sources so far:
 - Matt Pocock's [skills](https://github.com/mattpocock/skills) library: the workflows for grilling a plan,
   keeping a glossary, recording decisions, and writing up the result as a plan and tickets (`grill-me`), and
   throwaway prototypes that answer one question (`prototype`). Go to his repo for the originals and the full set.
+- `release-review` draws on [Trail of Bits' open-sourcing](https://github.com/trailofbits/skills/blob/main/plugins/open-sourcing/skills/open-sourcing/SKILL.md)
+  for release scope, [Conor Bronsdon's repo-audit](https://github.com/conorbronsdon/repo-audit/blob/main/checklists/safety-gates.md)
+  for private references and metadata, [ECC's opensource-pipeline](https://github.com/affaan-m/ECC/blob/main/skills/opensource-pipeline/SKILL.md)
+  for checking what ships, and this repo's `grill-me` for tickets.
 
 ## Layout
 

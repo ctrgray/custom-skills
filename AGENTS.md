@@ -4,6 +4,7 @@ Instructions for Claude Code and Codex. `CLAUDE.md` only imports this file. Read
 
 ## Rules
 
+- Read `GLOSSARY.md` before starting and use its terms.
 - Skills here are the user's own. When one is based on someone else's work (so far, Matt Pocock's skills library),
   write it fresh in plain words; never copy text from the source, including the installed `mattpocock-skills` plugin.
 - Every skill must follow the "Rules for every skill here" in README.md: plain text, no network, no settings
