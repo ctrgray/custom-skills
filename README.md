@@ -9,8 +9,8 @@ Some skills here are simplified rewrites, in my own words, of ideas from other p
 ends with a line naming what inspired it. Sources so far:
 
 - Matt Pocock's [skills](https://github.com/mattpocock/skills) library: the workflows for grilling a plan,
-  keeping a glossary and recording decisions (`grill-me`), and throwaway prototypes that answer one
-  question (`prototype`). Go to his repo for the originals and the full set.
+  keeping a glossary, recording decisions and writing up the result (`grill-me`), and throwaway prototypes that
+  answer one question (`prototype`). Go to his repo for the originals and the full set.
 
 ## Layout
 
@@ -31,6 +31,8 @@ These keep the skills safe to drop into any repo:
 - **Plain text only.** Markdown instructions; no scripts, no executable files.
 - **No network.** A skill never tells the agent to download or install anything, or to visit a link.
 - **No settings changes.** A skill never changes agent permissions, hooks or config, and never reads credentials.
+  Two small edits are allowed, each only after the user says yes: a `.scratch/` line in `.gitignore`, and a line in
+  `AGENTS.md` or `CLAUDE.md` pointing to `GLOSSARY.md`.
 - **Short enough to read in a minute.** If it needs more, it's probably two skills.
 - **Credited.** If someone else's work inspired it, the last line names that work (see the template below), and
   the source is listed under "Credit" above. That credit line is the only link a skill may contain, and it's for
