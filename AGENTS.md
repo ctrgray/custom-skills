@@ -13,3 +13,17 @@ Instructions for Claude Code and Codex. `CLAUDE.md` only imports this file. Read
 - One folder per skill, `skills/<name>/SKILL.md`, with `name` in the header matching the folder. `agents/openai.yaml`
   (Codex display settings) is optional.
 - Don't push or change the GitHub repo's visibility unless the user asks.
+
+## Agent skills
+
+### Issue tracker
+
+Specs and tickets are local Markdown files under `.scratch/`, ignored by git. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels, written as a `Status:` line. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and one `docs/decisions/`. See `docs/agents/domain.md`.
