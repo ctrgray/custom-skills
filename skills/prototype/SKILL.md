@@ -18,13 +18,18 @@ leave the order in a sensible state?" If the request is unclear, ask. Then decid
 
 ## 2. Agree where it goes
 
-Recommend a folder for the prototype, then ask the user to confirm it or name a different one. Wait for their
-answer before creating any files.
+Recommend a folder, show its full path, and wait for the user to confirm it or name another one. Create and change
+nothing before that. Look at the top of the repo the prototype is for (or in the current folder, if it's not in a
+repo), and recommend the first of these that fits:
 
-- First look for a folder named `scratch/`: in the current folder, then in each parent folder up to the top of the
-  repo (or the folder you started in, if there's no repo). Recommend the nearest one you find.
-- If there's no `scratch/`, recommend a new folder named `prototype-<topic>/` next to the code the prototype is for.
-- Show the full path you're recommending, so the user can see exactly where files will land.
+1. **`.scratch/` exists:** `.scratch/<topic>/`, where `<topic>` is a short hyphenated name. If a topic folder there
+   already covers this idea, use that one, so the prototype sits beside its plan.
+2. **Only `scratch/` exists:** `scratch/<topic>/`.
+3. **Neither exists:** offer to create `.scratch/<topic>/`.
+
+If you recommend `.scratch/` and git doesn't ignore it yet (`git check-ignore .scratch/`), ask in the same message to
+add a `.scratch/` line to `.gitignore`. Warn that this edit will show up in their next commit, where teammates will see
+it if the repo is shared. Outside a git repo, skip this part.
 
 ## 3a. Logic: something you can click or step through
 
@@ -56,11 +61,12 @@ answer before creating any files.
 
 ## When it has answered the question
 
-1. Ask the user what they concluded, and write the question and answer down (in the commit message, an issue, or a
-   note next to the code).
+1. Ask the user what they concluded, and write the question and answer down in a short note beside the prototype. If the
+   topic has a `plan.md`, offer to add it there instead, and change the plan only on a yes.
 2. Move only what was decided into the real code.
-3. Ask whether to keep the prototype on a separate branch for reference or delete it. Don't leave it on the main
-   branch.
+3. Ask whether to delete the prototype, leave it where it is, or commit it to a separate branch for reference. If git
+   ignores its folder, leaving it is harmless, but it exists only on this computer. If git doesn't, don't let it reach
+   the main branch.
 
 ---
 Inspired by `prototype` in Matt Pocock's skills (https://github.com/mattpocock/skills), rewritten and simplified.
