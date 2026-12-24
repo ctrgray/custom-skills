@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Question the user hard about a plan or design until every decision is settled, then save a short plan and a set of tickets in the repo's git-ignored .scratch/ folder. Records agreed terms in GLOSSARY.md and big decisions in docs/decisions/. Use when the user says "grill me" or asks you to stress-test a plan before building it.
+description: Question the user hard about a plan or design until every decision is settled, then save a short plan and a set of tickets in the repo's git-ignored .scratch/ folder. Records agreed terms in GLOSSARY.md and big decisions in .scratch/decisions/ or docs/decisions/, as the user chooses. Use when the user says "grill me" or asks you to stress-test a plan before building it.
 ---
 
 # Grill me
@@ -24,6 +24,14 @@ name). They are disposable and stay out of git.
      commit, where teammates will see it if the repo is shared. Outside a git repo, skip this part.
 4. If a topic folder already covers this plan, read it. Recommend updating it, offer a new topic instead, and wait for
    the user's choice. Never change an existing plan or ticket without a yes.
+5. Settle where decision records go. If `.scratch/decisions/` or `docs/decisions/` already exists, use it and don't
+   ask. If both do, or neither does, ask which the user wants:
+   - `.scratch/decisions/` (the default): stays on this computer, out of git
+   - `docs/decisions/`: committed with the repo, so others can read them
+
+   Ask in the same message as step 3 if you're sending one, otherwise with your first round of questions. If the reply
+   doesn't say, use `.scratch/decisions/`, tell the user, and don't ask again. This question alone never holds up the
+   rest of the work.
 
 ## 2. Ask
 
@@ -40,18 +48,17 @@ name). They are disposable and stay out of git.
 
 ## 3. Record lasting things as you go
 
-These two are committed with the repo. Write them the moment they're settled, and say so each time. Never rewrite an
-existing entry without asking.
+Write these two the moment they're settled, and say so each time. Never rewrite an existing entry without asking.
 
-- **Glossary.** When a word is vague or overloaded, agree on one precise term. Add it to `GLOSSARY.md` at the repo
-  root: the term in bold, then a one- or two-sentence definition, with no implementation details or plans. Then use
-  it consistently, and point out when the user drifts from it.
+- **Glossary.** Committed with the repo. When a word is vague or overloaded, agree on one precise term. Add it to
+  `GLOSSARY.md` at the repo root: the term in bold, then a one- or two-sentence definition, with no implementation
+  details or plans. Then use it consistently, and point out when the user drifts from it.
   When you first create this file, offer to add a line to `AGENTS.md` telling every session to read `GLOSSARY.md`
   before starting and use its terms. Use `CLAUDE.md` if it's the only one there; if there's neither, offer to create
   `AGENTS.md`. Add it only on a yes, and don't ask if it's already there.
 - **Decision records.** Only for a decision that is hard to undo, would puzzle a future reader, and came from a real
-  trade-off. If any of the three is missing, skip it. Save it as `docs/decisions/NNNN-short-title.md` (next number):
-  the context, the decision, the options rejected and why, and the consequences.
+  trade-off. If any of the three is missing, skip it. Save it as `NNNN-short-title.md` (next number) in the folder
+  chosen in step 1: the context, the decision, the options rejected and why, and the consequences.
 
 ## 4. Write the plan
 
